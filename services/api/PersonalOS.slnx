@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/PersonalOS.Api/PersonalOS.Api.csproj" />
+    <Project Path="src/PersonalOS.SharedKernel/PersonalOS.SharedKernel.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/PersonalOS.IntegrationTests/PersonalOS.IntegrationTests.csproj" />
+    <Project Path="tests/PersonalOS.UnitTests/PersonalOS.UnitTests.csproj" />
+  </Folder>
+</Solution>

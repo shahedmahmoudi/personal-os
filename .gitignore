@@ -1,0 +1,91 @@
+# =========================
+# .NET
+# =========================
+[Bb]in/
+[Oo]bj/
+[Aa]rtifacts/
+TestResults/
+*.user
+*.suo
+*.rsuser
+*.userosscache
+*.nupkg
+*.snupkg
+*.trx
+coverage/
+
+# =========================
+# Swift / Xcode
+# =========================
+.build/
+.swiftpm/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.ipa
+*.dSYM
+*.dSYM.zip
+
+# =========================
+# Obsidian
+# =========================
+.obsidian/
+.trash/
+.obsidian-private/
+
+# =========================
+# IDE
+# =========================
+.vs/
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# =========================
+# macOS / Windows
+# =========================
+.DS_Store
+.AppleDouble
+Thumbs.db
+Desktop.ini
+
+# =========================
+# Secrets / Environment
+# =========================
+.env
+.env.*
+!.env.example
+**/appsettings.Local.json
+**/appsettings.*.Local.json
+secrets.json
+*.pfx
+*.p12
+*.pem
+*.key
+*.mobileprovision
+
+# =========================
+# Private Documentation
+# =========================
+/docs/private/
+/docs/OTHER_IDEAS.md
+/docs/CHAT_RULES.md
+
+# =========================
+# Database / Logs
+# =========================
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.log
+logs/
+
+# =========================
+# Temporary files
+# =========================
+*.tmp
+*.bak
+*.swp
