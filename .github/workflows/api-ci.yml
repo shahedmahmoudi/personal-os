@@ -1,0 +1,47 @@
+name: API CI
+
+on:
+  push:
+    paths:
+      - 'services/api/**'
+      - '.github/workflows/api-ci.yml'
+      - 'global.json'
+  pull_request:
+    branches:
+      - main
+      - dev
+    paths:
+      - 'services/api/**'
+      - '.github/workflows/api-ci.yml'
+      - 'global.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    defaults:
+      run:
+        working-directory: services/api
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Restore
+        run: dotnet restore PersonalOS.slnx
+
+      - name: Build
+        run: dotnet build PersonalOS.slnx --configuration Release --no-restore
+
+      - name: Test
+        run: dotnet test PersonalOS.slnx --configuration Release --no-build
