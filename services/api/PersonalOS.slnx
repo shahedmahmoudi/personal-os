@@ -11,6 +11,7 @@
     <Project Path="src/Modules/Planner/PersonalOS.Planner.Presentation/PersonalOS.Planner.Presentation.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/PersonalOS.ArchitectureTests/PersonalOS.ArchitectureTests.csproj" />
     <Project Path="tests/PersonalOS.IntegrationTests/PersonalOS.IntegrationTests.csproj" />
     <Project Path="tests/PersonalOS.UnitTests/PersonalOS.UnitTests.csproj" />
   </Folder>
