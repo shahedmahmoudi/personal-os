@@ -14,6 +14,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\PersonalOS.SharedKernel\PersonalOS.SharedKernel.csproj" />
+    <ProjectReference Include="..\Modules\Planner\PersonalOS.Planner.Presentation\PersonalOS.Planner.Presentation.csproj" />
+    <ProjectReference Include="..\Modules\Planner\PersonalOS.Planner.Infrastructure\PersonalOS.Planner.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>

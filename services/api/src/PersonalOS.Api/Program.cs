@@ -1,4 +1,7 @@
+using PersonalOS.Api.Configuration;
 using Scalar.AspNetCore;
+using PersonalOS.Planner.Infrastructure;
+using PersonalOS.Planner.Presentation;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -8,6 +11,21 @@ builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 builder.Services.AddHealthChecks();
+
+builder.Services
+    .AddOptions<ApiOptions>()
+    .BindConfiguration(ApiOptions.SectionName)
+    .Validate(
+        options => !string.IsNullOrWhiteSpace(options.Name),
+        "API name is required.")
+    .Validate(
+        options => !string.IsNullOrWhiteSpace(options.Version),
+        "API version is required.")
+    .ValidateOnStart();
+    
+builder.Services
+    .AddPlannerModule()
+    .AddPlannerInfrastructure();
 
 var app = builder.Build();
 

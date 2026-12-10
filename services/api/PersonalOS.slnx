@@ -3,7 +3,15 @@
     <Project Path="src/PersonalOS.Api/PersonalOS.Api.csproj" />
     <Project Path="src/PersonalOS.SharedKernel/PersonalOS.SharedKernel.csproj" />
   </Folder>
+  <Folder Name="/src/Modules/" />
+  <Folder Name="/src/Modules/Planner/">
+    <Project Path="src/Modules/Planner/PersonalOS.Planner.Application/PersonalOS.Planner.Application.csproj" />
+    <Project Path="src/Modules/Planner/PersonalOS.Planner.Domain/PersonalOS.Planner.Domain.csproj" />
+    <Project Path="src/Modules/Planner/PersonalOS.Planner.Infrastructure/PersonalOS.Planner.Infrastructure.csproj" />
+    <Project Path="src/Modules/Planner/PersonalOS.Planner.Presentation/PersonalOS.Planner.Presentation.csproj" />
+  </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/PersonalOS.ArchitectureTests/PersonalOS.ArchitectureTests.csproj" />
     <Project Path="tests/PersonalOS.IntegrationTests/PersonalOS.IntegrationTests.csproj" />
     <Project Path="tests/PersonalOS.UnitTests/PersonalOS.UnitTests.csproj" />
   </Folder>
