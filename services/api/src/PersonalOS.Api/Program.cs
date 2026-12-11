@@ -23,9 +23,14 @@ builder.Services
         "API version is required.")
     .ValidateOnStart();
     
+var plannerConnectionString = builder.Configuration
+    .GetConnectionString("Planner")
+    ?? throw new InvalidOperationException(
+        "Planner connection string is missing.");
+
 builder.Services
     .AddPlannerModule()
-    .AddPlannerInfrastructure();
+    .AddPlannerInfrastructure(plannerConnectionString);
 
 var app = builder.Build();
 
