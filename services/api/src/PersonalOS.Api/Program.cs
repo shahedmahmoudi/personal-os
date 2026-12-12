@@ -2,6 +2,7 @@ using PersonalOS.Api.Configuration;
 using Scalar.AspNetCore;
 using PersonalOS.Planner.Infrastructure;
 using PersonalOS.Planner.Presentation;
+using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -10,7 +11,9 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
-builder.Services.AddHealthChecks();
+builder.Services
+    .AddHealthChecks()
+    .AddPlannerHealthChecks();
 
 builder.Services
     .AddOptions<ApiOptions>()
@@ -23,9 +26,14 @@ builder.Services
         "API version is required.")
     .ValidateOnStart();
     
+var plannerConnectionString = builder.Configuration
+    .GetConnectionString("Planner")
+    ?? throw new InvalidOperationException(
+        "Planner connection string is missing.");
+
 builder.Services
     .AddPlannerModule()
-    .AddPlannerInfrastructure();
+    .AddPlannerInfrastructure(plannerConnectionString);
 
 var app = builder.Build();
 
@@ -42,5 +50,13 @@ app.UseAuthorization();
 
 app.MapControllers();
 
-app.MapHealthChecks("/health/live");
+app.MapHealthChecks("/health/live", new HealthCheckOptions
+{
+    Predicate = _ => false
+});
+
+app.MapHealthChecks("/health/ready", new HealthCheckOptions
+{
+    Predicate = check => check.Tags.Contains("ready")
+});
 app.Run();
