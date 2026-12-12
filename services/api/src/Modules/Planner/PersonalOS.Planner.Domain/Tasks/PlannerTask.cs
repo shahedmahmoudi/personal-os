@@ -1,0 +1,92 @@
+namespace PersonalOS.Planner.Domain.Tasks;
+
+public sealed class PlannerTask
+{
+    public Guid Id { get; private set; }
+
+    public string Title { get; private set; } = string.Empty;
+
+    public string? Description { get; private set; }
+
+    public PlannerTaskStatus Status { get; private set; }
+
+    public PlannerTaskPriority Priority { get; private set; }
+
+    public DateOnly? DueDate { get; private set; }
+
+    public DateTimeOffset CreatedAt { get; private set; }
+
+    public DateTimeOffset? UpdatedAt { get; private set; }
+
+    public DateTimeOffset? CompletedAt { get; private set; }
+
+    private PlannerTask()
+    {
+    }
+
+    public static PlannerTask Create(
+        string title,
+        string? description = null,
+        PlannerTaskPriority priority = PlannerTaskPriority.Normal,
+        DateOnly? dueDate = null)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(title);
+
+        if (!Enum.IsDefined(priority))
+        {
+            throw new ArgumentOutOfRangeException(nameof(priority));
+        }
+
+        return new PlannerTask
+        {
+            Id = Guid.NewGuid(),
+            Title = title.Trim(),
+            Description = description?.Trim(),
+            Status = PlannerTaskStatus.Pending,
+            Priority = priority,
+            DueDate = dueDate,
+            CreatedAt = DateTimeOffset.UtcNow
+        };
+    }
+
+    public void Start()
+    {
+        EnsureStatus(PlannerTaskStatus.Pending);
+
+        Status = PlannerTaskStatus.InProgress;
+        UpdatedAt = DateTimeOffset.UtcNow;
+    }
+
+    public void Complete()
+    {
+        EnsureStatus(PlannerTaskStatus.InProgress);
+
+        var now = DateTimeOffset.UtcNow;
+
+        Status = PlannerTaskStatus.Completed;
+        CompletedAt = now;
+        UpdatedAt = now;
+    }
+
+    public void Cancel()
+    {
+        if (Status is not (PlannerTaskStatus.Pending
+            or PlannerTaskStatus.InProgress))
+        {
+            throw new InvalidOperationException(
+                "Only active tasks can be cancelled.");
+        }
+
+        Status = PlannerTaskStatus.Cancelled;
+        UpdatedAt = DateTimeOffset.UtcNow;
+    }
+
+    private void EnsureStatus(PlannerTaskStatus expectedStatus)
+    {
+        if (Status != expectedStatus)
+        {
+            throw new InvalidOperationException(
+                $"Task must have status {expectedStatus}.");
+        }
+    }
+}
