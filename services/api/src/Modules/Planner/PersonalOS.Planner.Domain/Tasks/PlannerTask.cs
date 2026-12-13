@@ -80,7 +80,32 @@ public sealed class PlannerTask
         Status = PlannerTaskStatus.Cancelled;
         UpdatedAt = DateTimeOffset.UtcNow;
     }
+    public void Update(
+        string title,
+        string? description,
+        PlannerTaskPriority priority,
+        DateOnly? dueDate)
+    {
+        if (Status is PlannerTaskStatus.Completed
+            or PlannerTaskStatus.Cancelled)
+        {
+            throw new InvalidOperationException(
+                "Only active tasks can be updated.");
+        }
 
+        ArgumentException.ThrowIfNullOrWhiteSpace(title);
+
+        if (!Enum.IsDefined(priority))
+        {
+            throw new ArgumentOutOfRangeException(nameof(priority));
+        }
+
+        Title = title.Trim();
+        Description = description?.Trim();
+        Priority = priority;
+        DueDate = dueDate;
+        UpdatedAt = DateTimeOffset.UtcNow;
+    }
     private void EnsureStatus(PlannerTaskStatus expectedStatus)
     {
         if (Status != expectedStatus)

@@ -9,19 +9,18 @@
 
   <ItemGroup>
  
-   <PackageReference Include="Microsoft.NET.Test.Sdk"/>
-      <PackageReference Include="xunit"/>
-  <PackageReference Include="coverlet.collector"/>
-    <PackageReference Include="xunit.runner.visualstudio"  />
+   <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="coverlet.collector" />
+    <PackageReference Include="xunit.runner.visualstudio" />
   </ItemGroup>
-
-
   <ItemGroup>
     <Using Include="Xunit" />
   </ItemGroup>
-
+    
   <ItemGroup>
     <ProjectReference Include="..\..\src\PersonalOS.SharedKernel\PersonalOS.SharedKernel.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Planner\PersonalOS.Planner.Domain\PersonalOS.Planner.Domain.csproj" />
   </ItemGroup>
 
 </Project>
