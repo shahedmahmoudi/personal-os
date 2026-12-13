@@ -10,6 +10,7 @@
   <ItemGroup>
  
    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+   <PackageReference Include="NSubstitute" />
     <PackageReference Include="xunit" />
     <PackageReference Include="coverlet.collector" />
     <PackageReference Include="xunit.runner.visualstudio" />
@@ -21,6 +22,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\PersonalOS.SharedKernel\PersonalOS.SharedKernel.csproj" />
     <ProjectReference Include="..\..\src\Modules\Planner\PersonalOS.Planner.Domain\PersonalOS.Planner.Domain.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Planner\PersonalOS.Planner.Application\PersonalOS.Planner.Application.csproj" />
   </ItemGroup>
 
 </Project>
