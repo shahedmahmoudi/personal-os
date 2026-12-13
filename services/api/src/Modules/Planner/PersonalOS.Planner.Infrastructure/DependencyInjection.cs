@@ -6,6 +6,10 @@ using PersonalOS.Planner.Application.Tasks.CreateTask;
 using PersonalOS.Planner.Infrastructure.Persistence.Repositories;
 using PersonalOS.Planner.Application.Tasks.GetTask;
 using PersonalOS.Planner.Application.Tasks.GetTasks;
+using PersonalOS.Planner.Application.Tasks.UpdateTask;
+using PersonalOS.Planner.Application.Tasks.StartTask;
+using PersonalOS.Planner.Application.Tasks.CompleteTask;
+using PersonalOS.Planner.Application.Tasks.CancelTask;
 
 
 namespace PersonalOS.Planner.Infrastructure;
@@ -37,7 +41,11 @@ public static class DependencyInjection
         services.AddScoped<CreateTaskCommandHandler>();
         services.AddScoped<GetTaskQueryHandler>();
         services.AddScoped<GetTasksQueryHandler>();
-        
+        services.AddScoped<UpdateTaskCommandHandler>();
+        services.AddScoped<StartTaskCommandHandler>();
+        services.AddScoped<CompleteTaskCommandHandler>();
+        services.AddScoped<CancelTaskCommandHandler>();
+
         return services;
     }
     public static IHealthChecksBuilder AddPlannerHealthChecks(
