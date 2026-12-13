@@ -19,18 +19,40 @@ public sealed class PlannerTask
     public DateTimeOffset? UpdatedAt { get; private set; }
 
     public DateTimeOffset? CompletedAt { get; private set; }
+    public const int MaxTitleLength = 200;
+    public const int MaxDescriptionLength = 4000;
 
-    private PlannerTask()
+    private PlannerTask() { }
+
+    private static void ValidateDetails(
+      string title,
+      string? description)
     {
+        ArgumentException.ThrowIfNullOrWhiteSpace(title);
+
+        if (title.Trim().Length > MaxTitleLength)
+        {
+            throw new ArgumentException(
+                "Task title is too long.",
+                nameof(title));
+        }
+
+        if (description?.Trim().Length > MaxDescriptionLength)
+        {
+            throw new ArgumentException(
+                "Task description is too long.",
+                nameof(description));
+        }
     }
 
     public static PlannerTask Create(
         string title,
         string? description = null,
         PlannerTaskPriority priority = PlannerTaskPriority.Normal,
-        DateOnly? dueDate = null)
+        DateOnly? dueDate = null
+    )
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(title);
+        ValidateDetails(title, description);
 
         if (!Enum.IsDefined(priority))
         {
@@ -45,7 +67,7 @@ public sealed class PlannerTask
             Status = PlannerTaskStatus.Pending,
             Priority = priority,
             DueDate = dueDate,
-            CreatedAt = DateTimeOffset.UtcNow
+            CreatedAt = DateTimeOffset.UtcNow,
         };
     }
 
@@ -70,30 +92,28 @@ public sealed class PlannerTask
 
     public void Cancel()
     {
-        if (Status is not (PlannerTaskStatus.Pending
-            or PlannerTaskStatus.InProgress))
+        if (Status is not (PlannerTaskStatus.Pending or PlannerTaskStatus.InProgress))
         {
-            throw new InvalidOperationException(
-                "Only active tasks can be cancelled.");
+            throw new InvalidOperationException("Only active tasks can be cancelled.");
         }
 
         Status = PlannerTaskStatus.Cancelled;
         UpdatedAt = DateTimeOffset.UtcNow;
     }
+
     public void Update(
         string title,
         string? description,
         PlannerTaskPriority priority,
-        DateOnly? dueDate)
+        DateOnly? dueDate
+    )
     {
-        if (Status is PlannerTaskStatus.Completed
-            or PlannerTaskStatus.Cancelled)
+        if (Status is PlannerTaskStatus.Completed or PlannerTaskStatus.Cancelled)
         {
-            throw new InvalidOperationException(
-                "Only active tasks can be updated.");
+            throw new InvalidOperationException("Only active tasks can be updated.");
         }
 
-        ArgumentException.ThrowIfNullOrWhiteSpace(title);
+        ValidateDetails(title, description);
 
         if (!Enum.IsDefined(priority))
         {
@@ -106,12 +126,12 @@ public sealed class PlannerTask
         DueDate = dueDate;
         UpdatedAt = DateTimeOffset.UtcNow;
     }
+
     private void EnsureStatus(PlannerTaskStatus expectedStatus)
     {
         if (Status != expectedStatus)
         {
-            throw new InvalidOperationException(
-                $"Task must have status {expectedStatus}.");
+            throw new InvalidOperationException($"Task must have status {expectedStatus}.");
         }
     }
 }
