@@ -52,4 +52,14 @@ internal sealed class PlannerTaskRepository(
             .Select(Projection)
             .ToListAsync(cancellationToken);
     }
+    public Task<PlannerTask?> GetForUpdateAsync(
+    Guid id,
+    CancellationToken cancellationToken = default)
+    {
+        return context.Tasks
+            .AsTracking()
+            .SingleOrDefaultAsync(
+                task => task.Id == id,
+                cancellationToken);
+    }
 }
