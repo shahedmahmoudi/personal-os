@@ -1,5 +1,6 @@
 using PersonalOS.Planner.Domain.Tasks;
 using Xunit;
+using PersonalOS.Planner.Domain.Exceptions;
 
 namespace PersonalOS.UnitTests.Planner.Tasks;
 
@@ -69,7 +70,7 @@ public sealed class PlannerTaskTests
     {
         var task = PlannerTask.Create("Learn Swift");
 
-        Assert.Throws<InvalidOperationException>(
+        Assert.Throws<PlannerTaskStateException>(
             task.Complete);
     }
 
@@ -101,7 +102,7 @@ public sealed class PlannerTaskTests
 
         task.Cancel();
 
-        Assert.Throws<InvalidOperationException>(
+        Assert.Throws<PlannerTaskStateException>(
             task.Start);
     }
 
@@ -145,7 +146,7 @@ public sealed class PlannerTaskTests
             task.Cancel();
         }
 
-        Assert.Throws<InvalidOperationException>(
+        Assert.Throws<PlannerTaskStateException>(
             () => task.Update(
                 "New title",
                 null,

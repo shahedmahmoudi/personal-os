@@ -5,6 +5,7 @@ using PersonalOS.Planner.Application.Tasks.CompleteTask;
 using PersonalOS.Planner.Application.Tasks.CancelTask;
 using PersonalOS.Planner.Domain.Tasks;
 using Xunit;
+using PersonalOS.Planner.Domain.Exceptions;
 
 namespace PersonalOS.UnitTests.Planner.Application;
 
@@ -85,7 +86,7 @@ public sealed class TaskLifecycleCommandHandlerTests
                 task.Id, CancellationToken.None)
             .Returns(task);
 
-        await Assert.ThrowsAsync<InvalidOperationException>(
+        await Assert.ThrowsAsync<PlannerTaskStateException>(
             () => ExecuteAsync(action, task.Id));
 
         Assert.Equal(initialStatus, task.Status);

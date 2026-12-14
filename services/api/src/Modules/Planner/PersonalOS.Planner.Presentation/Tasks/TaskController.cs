@@ -6,6 +6,7 @@ using PersonalOS.Planner.Application.Tasks.Models;
 using PersonalOS.Planner.Application.Tasks.UpdateTask;
 using PersonalOS.Planner.Presentation.Tasks.Contracts;
 using Microsoft.AspNetCore.Http;
+using System.ComponentModel.DataAnnotations;
 
 namespace PersonalOS.Planner.Presentation.Tasks;
 
@@ -69,9 +70,19 @@ public sealed class TasksController : ControllerBase
         GetAllAsync(
             [FromServices] GetTasksQueryHandler handler,
             CancellationToken cancellationToken,
-            [FromQuery] int page = 1,
-            [FromQuery] int pageSize = 20)
+            [FromQuery][Range(1, int.MaxValue)] int page = 1,
+            [FromQuery][Range(1, 100)] int pageSize = 20)
     {
+
+        if ((page - 1L) * pageSize > int.MaxValue)
+        {
+            ModelState.AddModelError(
+                nameof(page),
+                "The requested page offset is too large.");
+
+            return ValidationProblem(ModelState);
+        }
+
         var tasks = await handler.HandleAsync(
             new GetTasksQuery(page, pageSize),
             cancellationToken);

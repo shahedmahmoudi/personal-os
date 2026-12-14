@@ -25,7 +25,7 @@ builder.Services
         options => !string.IsNullOrWhiteSpace(options.Version),
         "API version is required.")
     .ValidateOnStart();
-    
+
 var plannerConnectionString = builder.Configuration
     .GetConnectionString("Planner")
     ?? throw new InvalidOperationException(
@@ -35,6 +35,7 @@ builder.Services
     .AddPlannerModule()
     .AddPlannerInfrastructure(plannerConnectionString);
 
+builder.Services.AddProblemDetails();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

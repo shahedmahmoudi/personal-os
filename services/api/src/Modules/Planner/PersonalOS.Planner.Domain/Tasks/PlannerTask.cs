@@ -1,3 +1,5 @@
+using PersonalOS.Planner.Domain.Exceptions;
+
 namespace PersonalOS.Planner.Domain.Tasks;
 
 public sealed class PlannerTask
@@ -94,7 +96,7 @@ public sealed class PlannerTask
     {
         if (Status is not (PlannerTaskStatus.Pending or PlannerTaskStatus.InProgress))
         {
-            throw new InvalidOperationException("Only active tasks can be cancelled.");
+            throw new PlannerTaskStateException("Only active tasks can be cancelled.");
         }
 
         Status = PlannerTaskStatus.Cancelled;
@@ -110,7 +112,7 @@ public sealed class PlannerTask
     {
         if (Status is PlannerTaskStatus.Completed or PlannerTaskStatus.Cancelled)
         {
-            throw new InvalidOperationException("Only active tasks can be updated.");
+            throw new PlannerTaskStateException("Only active tasks can be updated.");
         }
 
         ValidateDetails(title, description);
@@ -131,7 +133,7 @@ public sealed class PlannerTask
     {
         if (Status != expectedStatus)
         {
-            throw new InvalidOperationException($"Task must have status {expectedStatus}.");
+            throw new PlannerTaskStateException($"Task must have status {expectedStatus}.");
         }
     }
 }

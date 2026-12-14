@@ -1,6 +1,7 @@
 using NSubstitute;
 using PersonalOS.Planner.Application.Abstractions.Persistence;
 using PersonalOS.Planner.Application.Tasks.UpdateTask;
+using PersonalOS.Planner.Domain.Exceptions;
 using PersonalOS.Planner.Domain.Tasks;
 using Xunit;
 
@@ -80,7 +81,7 @@ public sealed class UpdateTaskCommandHandlerTests
         var handler = new UpdateTaskCommandHandler(
             _repository, _unitOfWork);
 
-        await Assert.ThrowsAsync<InvalidOperationException>(
+        await Assert.ThrowsAsync<PlannerTaskStateException>(
             () => handler.HandleAsync(
                 new UpdateTaskCommand(
                     task.Id, "New title", null,

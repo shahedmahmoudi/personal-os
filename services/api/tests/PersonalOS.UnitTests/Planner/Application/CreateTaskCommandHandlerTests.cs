@@ -1,6 +1,7 @@
 using NSubstitute;
 using PersonalOS.Planner.Application.Abstractions.Persistence;
 using PersonalOS.Planner.Application.Tasks.CreateTask;
+using PersonalOS.Planner.Domain.Exceptions;
 using PersonalOS.Planner.Domain.Tasks;
 using Xunit;
 
