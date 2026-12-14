@@ -3,6 +3,8 @@ using Scalar.AspNetCore;
 using PersonalOS.Planner.Infrastructure;
 using PersonalOS.Planner.Presentation;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -36,6 +38,16 @@ builder.Services
     .AddPlannerInfrastructure(plannerConnectionString);
 
 builder.Services.AddProblemDetails();
+
+builder.Services.AddControllers()
+    .AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.Converters.Add(
+            new JsonStringEnumConverter(
+                JsonNamingPolicy.CamelCase,
+                allowIntegerValues: false));
+    });
+    
 var app = builder.Build();
 app.UseExceptionHandler();
 // Configure the HTTP request pipeline.

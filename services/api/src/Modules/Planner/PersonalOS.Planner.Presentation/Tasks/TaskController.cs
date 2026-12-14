@@ -15,11 +15,17 @@ namespace PersonalOS.Planner.Presentation.Tasks;
 
 [ApiController]
 [Route("api/v1/planner/tasks")]
+[ProducesResponseType(
+    typeof(ProblemDetails),
+    StatusCodes.Status500InternalServerError)]
 public sealed class TasksController : ControllerBase
 {
     [HttpPost]
     [ProducesResponseType(
         typeof(PlannerTaskDto), StatusCodes.Status201Created)]
+    [ProducesResponseType(
+    typeof(ValidationProblemDetails),
+    StatusCodes.Status400BadRequest)]
     public async Task<ActionResult<PlannerTaskDto>> CreateAsync(
         [FromBody] CreateTaskRequest request,
         [FromServices] CreateTaskCommandHandler handler,
@@ -46,12 +52,15 @@ public sealed class TasksController : ControllerBase
 
     [HttpGet("{id:guid}", Name = "GetPlannerTask")]
     [ProducesResponseType(
-        typeof(PlannerTaskDto), StatusCodes.Status200OK)]
-    [ProducesResponseType(StatusCodes.Status404NotFound)]
+        typeof(PlannerTaskDto),
+        StatusCodes.Status200OK)]
+    [ProducesResponseType(
+        typeof(ProblemDetails),
+        StatusCodes.Status404NotFound)]
     public async Task<ActionResult<PlannerTaskDto>> GetAsync(
-        Guid id,
-        [FromServices] GetTaskQueryHandler handler,
-        CancellationToken cancellationToken)
+            Guid id,
+            [FromServices] GetTaskQueryHandler handler,
+            CancellationToken cancellationToken)
     {
         var task = await handler.HandleAsync(
             new GetTaskQuery(id),
@@ -69,12 +78,15 @@ public sealed class TasksController : ControllerBase
     [ProducesResponseType(
         typeof(IReadOnlyList<PlannerTaskDto>),
         StatusCodes.Status200OK)]
+    [ProducesResponseType(
+        typeof(ValidationProblemDetails),
+        StatusCodes.Status400BadRequest)]
     public async Task<ActionResult<IReadOnlyList<PlannerTaskDto>>>
-        GetAllAsync(
-            [FromServices] GetTasksQueryHandler handler,
-            CancellationToken cancellationToken,
-            [FromQuery][Range(1, int.MaxValue)] int page = 1,
-            [FromQuery][Range(1, 100)] int pageSize = 20)
+            GetAllAsync(
+                [FromServices] GetTasksQueryHandler handler,
+                CancellationToken cancellationToken,
+                [FromQuery][Range(1, int.MaxValue)] int page = 1,
+                [FromQuery][Range(1, 100)] int pageSize = 20)
     {
 
         if ((page - 1L) * pageSize > int.MaxValue)
@@ -94,13 +106,22 @@ public sealed class TasksController : ControllerBase
     }
 
     [HttpPut("{id:guid}")]
-    [ProducesResponseType(StatusCodes.Status204NoContent)]
-    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(
+        StatusCodes.Status204NoContent)]
+    [ProducesResponseType(
+        typeof(ValidationProblemDetails),
+        StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(
+        typeof(ProblemDetails),
+        StatusCodes.Status404NotFound)]
+    [ProducesResponseType(
+        typeof(ProblemDetails),
+        StatusCodes.Status409Conflict)]
     public async Task<IActionResult> UpdateAsync(
-        Guid id,
-        [FromBody] UpdateTaskRequest request,
-        [FromServices] UpdateTaskCommandHandler handler,
-        CancellationToken cancellationToken)
+            Guid id,
+            [FromBody] UpdateTaskRequest request,
+            [FromServices] UpdateTaskCommandHandler handler,
+            CancellationToken cancellationToken)
     {
         var command = new UpdateTaskCommand(
             id,
@@ -121,14 +142,18 @@ public sealed class TasksController : ControllerBase
     }
 
     [HttpPost("{id:guid}/start")]
-    [ProducesResponseType(StatusCodes.Status204NoContent)]
-    [ProducesResponseType(StatusCodes.Status404NotFound)]
     [ProducesResponseType(
-    typeof(ProblemDetails), StatusCodes.Status409Conflict)]
+        StatusCodes.Status204NoContent)]
+    [ProducesResponseType(
+        typeof(ProblemDetails),
+        StatusCodes.Status404NotFound)]
+    [ProducesResponseType(
+        typeof(ProblemDetails),
+        StatusCodes.Status409Conflict)]
     public async Task<IActionResult> StartAsync(
-    Guid id,
-    [FromServices] StartTaskCommandHandler handler,
-    CancellationToken cancellationToken)
+        Guid id,
+        [FromServices] StartTaskCommandHandler handler,
+        CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(handler);
 
@@ -140,14 +165,18 @@ public sealed class TasksController : ControllerBase
     }
 
     [HttpPost("{id:guid}/complete")]
-    [ProducesResponseType(StatusCodes.Status204NoContent)]
-    [ProducesResponseType(StatusCodes.Status404NotFound)]
     [ProducesResponseType(
-        typeof(ProblemDetails), StatusCodes.Status409Conflict)]
+        StatusCodes.Status204NoContent)]
+    [ProducesResponseType(
+        typeof(ProblemDetails),
+        StatusCodes.Status404NotFound)]
+    [ProducesResponseType(
+        typeof(ProblemDetails),
+        StatusCodes.Status409Conflict)]
     public async Task<IActionResult> CompleteAsync(
-        Guid id,
-        [FromServices] CompleteTaskCommandHandler handler,
-        CancellationToken cancellationToken)
+            Guid id,
+            [FromServices] CompleteTaskCommandHandler handler,
+            CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(handler);
 
@@ -159,14 +188,18 @@ public sealed class TasksController : ControllerBase
     }
 
     [HttpPost("{id:guid}/cancel")]
-    [ProducesResponseType(StatusCodes.Status204NoContent)]
-    [ProducesResponseType(StatusCodes.Status404NotFound)]
     [ProducesResponseType(
-        typeof(ProblemDetails), StatusCodes.Status409Conflict)]
+        StatusCodes.Status204NoContent)]
+    [ProducesResponseType(
+        typeof(ProblemDetails),
+        StatusCodes.Status404NotFound)]
+    [ProducesResponseType(
+        typeof(ProblemDetails),
+        StatusCodes.Status409Conflict)]
     public async Task<IActionResult> CancelAsync(
-        Guid id,
-        [FromServices] CancelTaskCommandHandler handler,
-        CancellationToken cancellationToken)
+            Guid id,
+            [FromServices] CancelTaskCommandHandler handler,
+            CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(handler);
 
