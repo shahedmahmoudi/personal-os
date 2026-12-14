@@ -7,6 +7,9 @@ using PersonalOS.Planner.Application.Tasks.UpdateTask;
 using PersonalOS.Planner.Presentation.Tasks.Contracts;
 using Microsoft.AspNetCore.Http;
 using System.ComponentModel.DataAnnotations;
+using PersonalOS.Planner.Application.Tasks.StartTask;
+using PersonalOS.Planner.Application.Tasks.CompleteTask;
+using PersonalOS.Planner.Application.Tasks.CancelTask;
 
 namespace PersonalOS.Planner.Presentation.Tasks;
 
@@ -115,5 +118,62 @@ public sealed class TasksController : ControllerBase
         }
 
         return NoContent();
+    }
+
+    [HttpPost("{id:guid}/start")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(
+    typeof(ProblemDetails), StatusCodes.Status409Conflict)]
+    public async Task<IActionResult> StartAsync(
+    Guid id,
+    [FromServices] StartTaskCommandHandler handler,
+    CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(handler);
+
+        var result = await handler.HandleAsync(
+            new StartTaskCommand(id),
+            cancellationToken);
+
+        return result ? NoContent() : NotFound();
+    }
+
+    [HttpPost("{id:guid}/complete")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(
+        typeof(ProblemDetails), StatusCodes.Status409Conflict)]
+    public async Task<IActionResult> CompleteAsync(
+        Guid id,
+        [FromServices] CompleteTaskCommandHandler handler,
+        CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(handler);
+
+        var result = await handler.HandleAsync(
+            new CompleteTaskCommand(id),
+            cancellationToken);
+
+        return result ? NoContent() : NotFound();
+    }
+
+    [HttpPost("{id:guid}/cancel")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(
+        typeof(ProblemDetails), StatusCodes.Status409Conflict)]
+    public async Task<IActionResult> CancelAsync(
+        Guid id,
+        [FromServices] CancelTaskCommandHandler handler,
+        CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(handler);
+
+        var result = await handler.HandleAsync(
+            new CancelTaskCommand(id),
+            cancellationToken);
+
+        return result ? NoContent() : NotFound();
     }
 }
