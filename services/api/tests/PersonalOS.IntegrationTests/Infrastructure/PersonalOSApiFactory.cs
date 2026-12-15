@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Hosting;
 
 namespace PersonalOS.IntegrationTests.Infrastructure;
 
@@ -8,14 +9,13 @@ internal sealed class PersonalOSApiFactory(
     string connectionString)
     : WebApplicationFactory<Program>
 {
-    protected override void ConfigureWebHost(
-        IWebHostBuilder builder)
+    protected override IHost CreateHost(IHostBuilder builder)
     {
         ArgumentNullException.ThrowIfNull(builder);
 
         builder.UseEnvironment("Testing");
 
-        builder.ConfigureAppConfiguration((_, configuration) =>
+        builder.ConfigureHostConfiguration(configuration =>
         {
             configuration.AddInMemoryCollection(
                 new Dictionary<string, string?>
@@ -24,5 +24,7 @@ internal sealed class PersonalOSApiFactory(
                         connectionString
                 });
         });
+
+        return base.CreateHost(builder);
     }
 }
