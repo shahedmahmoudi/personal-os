@@ -3,6 +3,8 @@ using Scalar.AspNetCore;
 using PersonalOS.Planner.Infrastructure;
 using PersonalOS.Planner.Presentation;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -25,7 +27,7 @@ builder.Services
         options => !string.IsNullOrWhiteSpace(options.Version),
         "API version is required.")
     .ValidateOnStart();
-    
+
 var plannerConnectionString = builder.Configuration
     .GetConnectionString("Planner")
     ?? throw new InvalidOperationException(
@@ -35,8 +37,19 @@ builder.Services
     .AddPlannerModule()
     .AddPlannerInfrastructure(plannerConnectionString);
 
-var app = builder.Build();
+builder.Services.AddProblemDetails();
 
+builder.Services.AddControllers()
+    .AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.Converters.Add(
+            new JsonStringEnumConverter(
+                JsonNamingPolicy.CamelCase,
+                allowIntegerValues: false));
+    });
+    
+var app = builder.Build();
+app.UseExceptionHandler();
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
@@ -60,3 +73,7 @@ app.MapHealthChecks("/health/ready", new HealthCheckOptions
     Predicate = check => check.Tags.Contains("ready")
 });
 app.Run();
+
+public partial class Program
+{
+}
