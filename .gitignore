@@ -17,14 +17,26 @@ coverage/
 # =========================
 # Swift / Xcode
 # =========================
-.build/
-.swiftpm/
-DerivedData/
-xcuserdata/
+# Xcode
+**/xcuserdata/
 *.xcuserstate
+DerivedData/
+*.xcarchive
 *.ipa
 *.dSYM
 *.dSYM.zip
+
+# Swift Package Manager
+.build/
+.swiftpm/
+
+# macOS
+.DS_Store
+
+# Code Signing
+*.p12
+*.mobileprovision
+*.provisionprofile
 
 # =========================
 # Obsidian
