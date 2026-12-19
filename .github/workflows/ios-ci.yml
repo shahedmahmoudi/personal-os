@@ -50,34 +50,58 @@ jobs:
         run: |
           xcodebuild -version
           swift --version
+          xcrun simctl list runtimes
           xcrun simctl list devices available
+          xcodebuild -showdestinations \
+            -project PersonalOS.xcodeproj \
+            -scheme PersonalOS
 
   
+     
       - name: Select iPhone simulator
         id: simulator
         run: |
-          DEVICE_ID=$(xcrun simctl list devices available -j | python3 -c '
+          DEVICE_ID=$(python3 - <<'PY'
           import json
+          import subprocess
           import sys
 
-          devices = json.load(sys.stdin)["devices"]
+          data = json.loads(
+              subprocess.check_output(
+                  ["xcrun", "simctl", "list", "-j"],
+                  text=True
+              )
+          )
 
-          runtimes = sorted(
-              (r for r in devices if ".iOS-" in r),
-              key=lambda r: tuple(map(int, r.split(".iOS-")[-1].split("-"))),
+          runtimes = [
+              runtime for runtime in data["runtimes"]
+              if runtime.get("isAvailable", False)
+              and runtime["identifier"].startswith(
+                  "com.apple.CoreSimulator.SimRuntime.iOS-"
+              )
+          ]
+
+          runtimes.sort(
+              key=lambda r: tuple(map(int, r["version"].split("."))),
               reverse=True
           )
 
           for runtime in runtimes:
-              for device in devices[runtime]:
-                  if device.get("isAvailable", False) and device["name"].startswith("iPhone"):
+              for device in data["devices"].get(runtime["identifier"], []):
+                  if (
+                      device.get("isAvailable", False)
+                      and device["name"].startswith("iPhone")
+                  ):
                       print(device["udid"])
                       sys.exit(0)
 
           sys.exit("Error: No available iPhone simulator found.")
-          ')
+          PY
+          )
 
+          echo "Selected simulator: $DEVICE_ID"
           echo "id=$DEVICE_ID" >> "$GITHUB_OUTPUT"
+
 
 
       - name: Build and test
