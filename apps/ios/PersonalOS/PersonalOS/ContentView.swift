@@ -4,9 +4,20 @@ struct ContentView: View {
 
     @State private var router = AppRouter()
 
+    @Environment(AppState.self)
+    private var appState
+
     var body: some View {
         NavigationStack(path: $router.path) {
             List {
+                if appState.isDemoMode {
+                    Label(
+                        "Demo Mode Active",
+                        systemImage: "info.circle"
+                    )
+                    .foregroundStyle(.orange)
+                }
+
                 Button("Daily Planner") {
                     router.navigate(to: .planner)
                 }
@@ -23,8 +34,7 @@ struct ContentView: View {
                         .navigationTitle("Planner")
 
                 case .settings:
-                    Text("Settings")
-                        .navigationTitle("Settings")
+                    SettingsView()
                 }
             }
         }
@@ -33,4 +43,5 @@ struct ContentView: View {
 
 #Preview {
     ContentView()
+        .environment(AppState())
 }

@@ -20,6 +20,7 @@ struct PersonalOSApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .environment(container.appState)
         }
     }
 }
