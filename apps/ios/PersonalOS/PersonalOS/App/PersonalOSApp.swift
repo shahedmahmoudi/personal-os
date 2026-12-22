@@ -3,24 +3,34 @@ import SwiftUI
 @main
 struct PersonalOSApp: App {
 
-    private let container: AppContainer
+    private let container: AppContainer?
 
     init() {
-        let configuration = AppConfiguration(
-            apiBaseURL: URL(
-                string: "http://localhost:5151"
-            )!
-        )
+        do {
+            let configuration = try AppConfiguration.load()
 
-        container = AppContainer(
-            configuration: configuration
-        )
+            container = AppContainer(
+                configuration: configuration
+            )
+        } catch {
+            container = nil
+        }
     }
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
-                .environment(container.appState)
+            if let container {
+                ContentView()
+                    .environment(container.appState)
+            } else {
+                ContentUnavailableView(
+                    "Configuration Error",
+                    systemImage: "exclamationmark.triangle",
+                    description: Text(
+                        "The API configuration is missing or invalid."
+                    )
+                )
+            }
         }
     }
 }
