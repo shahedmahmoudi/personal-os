@@ -7,6 +7,7 @@ final class AppContainer {
     let appState: AppState
     let httpClient: any HTTPClient
     let requestBuilder: APIRequestBuilder
+    let jsonSerializer: JSONSerializer
 
     init(
         configuration: AppConfiguration,
@@ -19,5 +20,7 @@ final class AppContainer {
         self.requestBuilder = APIRequestBuilder(
             baseURL: configuration.apiBaseURL
         )
+
+        self.jsonSerializer = JSONSerializer()
     }
 }
