@@ -8,19 +8,31 @@ final class AppContainer {
     let httpClient: any HTTPClient
     let requestBuilder: APIRequestBuilder
     let jsonSerializer: JSONSerializer
+    let apiClient: APIClient
 
     init(
         configuration: AppConfiguration,
         httpClient: any HTTPClient = URLSessionHTTPClient()
     ) {
-        self.configuration = configuration
-        self.appState = AppState()
-        self.httpClient = httpClient
+        let serializer = JSONSerializer()
 
-        self.requestBuilder = APIRequestBuilder(
+        let requestBuilder = APIRequestBuilder(
             baseURL: configuration.apiBaseURL
         )
 
-        self.jsonSerializer = JSONSerializer()
+        self.configuration = configuration
+        self.appState = AppState()
+        self.httpClient = httpClient
+        self.requestBuilder = requestBuilder
+        self.jsonSerializer = serializer
+
+        self.apiClient = APIClient(
+            httpClient: httpClient,
+            requestBuilder: requestBuilder,
+            serializer: serializer,
+            errorMapper: APIErrorMapper(
+                serializer: serializer
+            )
+        )
     }
 }
