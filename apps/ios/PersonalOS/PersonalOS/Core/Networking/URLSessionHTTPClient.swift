@@ -12,9 +12,13 @@ final class URLSessionHTTPClient: HTTPClient {
         _ request: URLRequest
     ) async throws -> HTTPResponse {
 
+        try Task.checkCancellation()
+
         let (data, response) = try await session.data(
             for: request
         )
+
+        try Task.checkCancellation()
 
         guard let httpResponse = response as? HTTPURLResponse else {
             throw HTTPClientError.invalidResponse
